@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="de" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susanne Haas | Coaching &amp; Weiterbildung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    .font-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-body {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #f4e4ba 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #e5c040 0%, #d4af37 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .service-card {
+      transition: all 0.4s ease;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .scroll-indicator {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #d4af37;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body gradient-bg text-white overflow-auto"><!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-90" style="background: rgba(26, 26, 46, 0.95);">
+   <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center gap-1">
+        <img src="img/logo.png" alt="Logo" class="w-13 h-14">
+        <!-- <span class="font-heading font-bold text-slate-900">SH</span> -->
+    <span class="font-heading text-xl font-semibold">Susanne Haas</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="#leistungen" class="nav-link text-gray-300 hover:text-white transition-colors">Leistungen</a> <a href="#ueber" class="nav-link text-gray-300 hover:text-white transition-colors">Über mich</a> <a href="#zielgruppen" class="nav-link text-gray-300 hover:text-white transition-colors">Zielgruppen</a> <a href="#kontakt" class="btn-gold px-5 py-2 rounded-full text-slate-900 font-semibold text-sm">Kontakt</a>
+     </div><button id="mobile-menu-btn" class="md:hidden text-white">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800">
+    <div class="px-6 py-4 space-y-4"><a href="#leistungen" class="block text-gray-300 hover:text-white transition-colors">Leistungen</a> <a href="#ueber" class="block text-gray-300 hover:text-white transition-colors">Über mich</a> <a href="#zielgruppen" class="block text-gray-300 hover:text-white transition-colors">Zielgruppen</a> <a href="#kontakt" class="btn-gold inline-block px-5 py-2 rounded-full text-slate-900 font-semibold text-sm">Kontakt</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+   <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute top-20 right-10 w-72 h-72 bg-amber-500 opacity-5 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 bg-blue-500 opacity-5 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+   </div>
+   <div class="max-w-5xl mx-auto text-center relative z-10 animate-fade-in">
+    <div class="inline-block mb-6 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10"><span class="text-amber-400 text-sm font-medium">✨ Coaching &amp; Weiterbildung für Ihren Erfolg</span>
+    </div>
+    <h1 id="hero-title" class="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight">Führung neu denken.<br><span class="gold-gradient">Potenziale entfalten.</span></h1>
+    <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed">Praxisnahes Business-Coaching und Schulungen für Führungskräfte, Unternehmen und Bildungseinrichtungen – fundiert, lösungsorientiert, nachhaltig.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#kontakt" id="cta-button" class="btn-gold px-8 py-4 rounded-full text-slate-900 font-semibold text-lg"> Erstgespräch vereinbaren → </a> <a href="#leistungen" class="px-8 py-4 rounded-full border border-gray-600 text-white font-semibold text-lg hover:border-amber-500 hover:text-amber-400 transition-all"> Leistungen entdecken </a>
+    </div>
+    <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+     <div class="stat-card rounded-xl p-4">
+      <div class="text-3xl font-bold gold-gradient">
+       20+
+      </div>
+      <div class="text-gray-400 text-sm">
+       Jahre Erfahrung
+      </div>
+     </div>
+     <div class="stat-card rounded-xl p-4">
+      <div class="text-3xl font-bold gold-gradient">
+       100%
+      </div>
+      <div class="text-gray-400 text-sm">
+       Praxisorientiert
+      </div>
+     </div>
+     <div class="stat-card rounded-xl p-4">
+      <div class="text-3xl font-bold gold-gradient">
+       3in1
+      </div>
+      <div class="text-gray-400 text-sm">
+       BWL • Pädagogik • Psychologie
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+    <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+   </div>
+  </section><!-- Services Section -->
+  <section id="leistungen" class="py-24 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16"><span class="text-amber-400 font-medium tracking-wider uppercase text-sm">Was ich anbiete</span>
+     <h2 id="services-title" class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-6">Meine Leistungen</h2>
+     <p class="text-gray-400 max-w-2xl mx-auto text-lg">Maßgeschneiderte Lösungen für Ihre individuellen Herausforderungen in Führung und Entwicklung.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8"><!-- Service Card 1 -->
+     <div class="service-card card-gradient rounded-2xl p-8">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-2xl font-semibold mb-4">Führungskräfte-Coaching</h3>
+      <ul class="space-y-3 text-gray-400">
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Kommunikation &amp; Führungsstil</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Konfliktmanagement</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Rollen- und Verantwortungsverständnis</span></li>
+      </ul>
+      <div class="mt-6 pt-6 border-t border-gray-700/50"><span class="text-amber-400 font-semibold">ab 120 € / Stunde</span>
+      </div>
+     </div><!-- Service Card 2 -->
+     <div class="service-card card-gradient rounded-2xl p-8">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-2xl font-semibold mb-4">Workshops &amp; Schulungen</h3>
+      <ul class="space-y-3 text-gray-400">
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Führung &amp; Organisation</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Zeit- und Selbstmanagement</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Ausbildungskompetenz (AEVO)</span></li>
+      </ul>
+      <div class="mt-6 pt-6 border-t border-gray-700/50"><span class="text-amber-400 font-semibold">800 – 1.200 € / Tag</span>
+      </div>
+     </div><!-- Service Card 3 -->
+     <div class="service-card card-gradient rounded-2xl p-8">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-2xl font-semibold mb-4">Coaching im Bildungsbereich</h3>
+      <ul class="space-y-3 text-gray-400">
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Berufsbildende Schulen</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Weiterbildungsträger</span></li>
+       <li class="flex items-start gap-3"><span class="text-amber-400 mt-1">◆</span> <span>Übergang Schule → Beruf</span></li>
+      </ul>
+      <div class="mt-6 pt-6 border-t border-gray-700/50"><span class="text-amber-400 font-semibold">Projektbasiert</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- USP Section -->
+  <section class="py-24 px-6 relative overflow-hidden">
+   <div class="absolute inset-0 bg-gradient-to-r from-amber-900/10 to-transparent"></div>
+   <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+     <div><span class="text-amber-400 font-medium tracking-wider uppercase text-sm">Was mich auszeichnet</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-8">Einzigartige<br><span class="gold-gradient">Kombination</span></h2>
+      <p class="text-gray-400 text-lg mb-8 leading-relaxed">Meine besondere Stärke liegt in der Verbindung von wirtschaftlichem Know-how, pädagogischer Kompetenz und psychologischem Verständnis – ergänzt durch praktische Erfahrung im Krisenmanagement.</p>
+      <div class="space-y-4">
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0"><span class="text-xl">📊</span>
+        </div>
+        <div>
+         <h4 class="font-semibold text-white">Betriebswirtschaft</h4>
+         <p class="text-gray-400 text-sm">Fundierte wirtschaftliche Expertise</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0"><span class="text-xl">🎓</span>
+        </div>
+        <div>
+         <h4 class="font-semibold text-white">Pädagogik (AEVO)</h4>
+         <p class="text-gray-400 text-sm">Ausbildereignung &amp; Didaktik</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0"><span class="text-xl">🧠</span>
+        </div>
+        <div>
+         <h4 class="font-semibold text-white">Psychologie</h4>
+         <p class="text-gray-400 text-sm">B.Sc. Wirtschaftspsychologie</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0"><span class="text-xl">🚑</span>
+        </div>
+        <div>
+         <h4 class="font-semibold text-white">Krisenkompetenz</h4>
+         <p class="text-gray-400 text-sm">Rettungssanitäterin – Stress- &amp; Notfallmanagement</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="relative">
+      <div class="aspect-square rounded-3xl card-gradient border border-amber-500/20 p-8 flex items-center justify-center">
+       <div class="text-center">
+        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mb-6"><span class="font-heading text-5xl font-bold text-slate-900">SH</span>
+        </div>
+        <h3 class="font-heading text-2xl font-semibold mb-2">Susanne Haas</h3>
+        <p class="text-amber-400 mb-4">Business Coach &amp; Trainerin</p>
+        <div class="flex flex-wrap justify-center gap-2"><span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs">Betriebswirtin</span> <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs">AEVO</span> <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs">Kauffrau</span>
+        </div>
+       </div>
+      </div>
+      <div class="absolute -top-4 -right-4 w-24 h-24 rounded-2xl bg-gradient-to-br from-amber-500/20 to-transparent border border-amber-500/20"></div>
+      <div class="absolute -bottom-4 -left-4 w-32 h-32 rounded-2xl bg-gradient-to-br from-blue-500/10 to-transparent border border-blue-500/10"></div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="ueber" class="py-24 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16"><span class="text-amber-400 font-medium tracking-wider uppercase text-sm">Mein Hintergrund</span>
+     <h2 id="about-title" class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-6">Über mich</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12">
+     <div class="card-gradient rounded-2xl p-8 border border-amber-500/20">
+      <h3 class="font-heading text-2xl font-semibold mb-6 flex items-center gap-3"><span class="text-amber-400">📋</span> Qualifikationen</h3>
+      <ul class="space-y-4">
+       <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-amber-400 mt-2"></span>
+        <div><span class="font-semibold text-white">Betriebswirtin</span>
+         <p class="text-gray-400 text-sm">Abschluss ca. 2002</p>
+        </div></li>
+       <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-amber-400 mt-2"></span>
+        <div><span class="font-semibold text-white">Kauffrau für Bürokommunikation</span>
+         <p class="text-gray-400 text-sm">Fundierte kaufmännische Basis</p>
+        </div></li>
+       <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-amber-400 mt-2"></span>
+        <div><span class="font-semibold text-white">Ausbildereignung (AEVO)</span>
+         <p class="text-gray-400 text-sm">Pädagogische Qualifikation</p>
+        </div></li>
+       <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-amber-400 mt-2"></span>
+        <div><span class="font-semibold text-white">Rettungssanitäterin</span>
+         <p class="text-gray-400 text-sm">Krisenmanagement &amp; Stressresilienz</p>
+        </div></li>
+       <li class="flex items-start gap-3"><span class="w-2 h-2 rounded-full bg-amber-400 mt-2"></span>
+        <div><span class="font-semibold text-white">Psychologiestudium (B.Sc.)</span>
+         <p class="text-gray-400 text-sm">Wirtschaft &amp; Management</p>
+        </div></li>
+      </ul>
+     </div>
+     <div class="card-gradient rounded-2xl p-8 border border-amber-500/20">
+      <h3 class="font-heading text-2xl font-semibold mb-6 flex items-center gap-3"><span class="text-amber-400">🎯</span> Meine Philosophie</h3>
+      <div class="space-y-6">
+       <p class="text-gray-300 leading-relaxed">Coaching bedeutet für mich, Menschen und Organisationen dabei zu begleiten, ihr volles Potenzial zu entfalten. Durch meine vielfältige Ausbildung bringe ich einen ganzheitlichen Blick mit.</p>
+       <p class="text-gray-300 leading-relaxed">Mein Ansatz ist <span class="text-amber-400 font-semibold">praxisnah</span>, <span class="text-amber-400 font-semibold">strukturiert</span> und <span class="text-amber-400 font-semibold">lösungsorientiert</span>. Ich glaube an nachhaltige Entwicklung durch echtes Verständnis.</p>
+       <blockquote class="border-l-4 border-amber-500 pl-6 py-2 italic text-gray-400">
+        "Gute Führung beginnt bei sich selbst – und wächst durch kontinuierliches Lernen."
+       </blockquote>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Target Groups Section -->
+  <section id="zielgruppen" class="py-24 px-6">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16"><span class="text-amber-400 font-medium tracking-wider uppercase text-sm">Für wen ich arbeite</span>
+     <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-6">Meine Zielgruppen</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+     <div class="card-gradient rounded-2xl p-8 border border-amber-500/20 hover:border-amber-500/50 transition-all">
+      <div class="flex items-center gap-4 mb-6">
+       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center"><span class="text-3xl">🏢</span>
+       </div>
+       <h3 class="font-heading text-2xl font-semibold">Unternehmen</h3>
+      </div>
+      <ul class="space-y-3 text-gray-400">
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Kleine &amp; mittelständische Unternehmen (KMU)</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Dienstleistungsbetriebe</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> HR-Abteilungen</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Nachwuchsführungskräfte</li>
+      </ul>
+     </div>
+     <div class="card-gradient rounded-2xl p-8 border border-amber-500/20 hover:border-amber-500/50 transition-all">
+      <div class="flex items-center gap-4 mb-6">
+       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center"><span class="text-3xl">🎓</span>
+       </div>
+       <h3 class="font-heading text-2xl font-semibold">Bildungseinrichtungen</h3>
+      </div>
+      <ul class="space-y-3 text-gray-400">
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Berufsbildende Schulen</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Weiterbildungsträger</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Bildungswerke</li>
+       <li class="flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg> Übergang Schule → Beruf</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="kontakt" class="py-24 px-6">
+   <div class="max-w-4xl mx-auto">
+    <div class="card-gradient rounded-3xl p-8 md:p-12 border border-amber-500/20 text-center">
+     <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mb-8">
+      <svg class="w-10 h-10 text-slate-900" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+     </div>
+     <h2 id="contact-title" class="font-heading text-4xl md:text-5xl font-bold mb-6">Lassen Sie uns sprechen</h2>
+     <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Ob Sie Fragen haben, ein unverbindliches Erstgespräch wünschen oder direkt loslegen möchten – ich freue mich auf Ihre Nachricht.</p>
+     <div class="grid sm:grid-cols-2 gap-6 max-w-xl mx-auto mb-10">
+      <div class="stat-card rounded-xl p-6 text-left">
+       <div class="text-amber-400 mb-2">
+        📧 E-Mail
+       </div>
+       <div class="text-white font-medium">
+        kontakt@susannehaas.de
+       </div>
+      </div>
+      <div class="stat-card rounded-xl p-6 text-left">
+       <div class="text-amber-400 mb-2">
+        📞 Telefon
+       </div>
+       <div class="text-white font-medium">
+        +49 (0) 123 456789
+       </div>
+      </div>
+     </div><a href="mailto:kontakt@susannehaas.de" class="btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-slate-900 font-semibold text-lg">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg> Nachricht senden </a>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-12 px-6 border-t border-gray-800">
+   <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center"><span class="font-heading font-bold text-slate-900">SH</span>
+      </div>
+      <div><span class="font-heading text-lg font-semibold">Susanne Haas</span>
+       <p class="text-gray-500 text-sm">Coaching &amp; Weiterbildung</p>
+      </div>
+     </div>
+     <div class="flex items-center gap-6 text-gray-500 text-sm"><span>© 2025 Susanne Haas</span> <span>•</span> <span>Alle Rechte vorbehalten</span>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <script>
+    const defaultConfig = {
+      hero_title: 'Führung neu denken.<br/><span class="gold-gradient">Potenziale entfalten.</span>',
+      hero_subtitle: 'Praxisnahes Business-Coaching und Schulungen für Führungskräfte, Unternehmen und Bildungseinrichtungen – fundiert, lösungsorientiert, nachhaltig.',
+      services_title: 'Meine Leistungen',
+      about_title: 'Über mich',
+      contact_title: 'Lassen Sie uns sprechen',
+      cta_button_text: 'Erstgespräch vereinbaren →',
+      background_color: '#1a1a2e',
+      accent_color: '#d4af37',
+      text_color: '#ffffff',
+      secondary_text_color: '#9ca3af',
+      card_border_color: '#d4af3733'
+    };
+
+    async function onConfigChange(config) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const servicesTitle = document.getElementById('services-title');
+      const aboutTitle = document.getElementById('about-title');
+      const contactTitle = document.getElementById('contact-title');
+      const ctaButton = document.getElementById('cta-button');
+
+      if (heroTitle) heroTitle.innerHTML = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      if (servicesTitle) servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+      if (aboutTitle) aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+      if (contactTitle) contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
+      if (ctaButton) ctaButton.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              config.secondary_text_color = value;
+              window.elementSdk.setConfig({ secondary_text_color: value });
+            }
+          },
+          {
+            get: () => config.card_border_color || defaultConfig.card_border_color,
+            set: (value) => {
+              config.card_border_color = value;
+              window.elementSdk.setConfig({ card_border_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['services_title', config.services_title || defaultConfig.services_title],
+        ['about_title', config.about_title || defaultConfig.about_title],
+        ['contact_title', config.contact_title || defaultConfig.contact_title],
+        ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c0078b3026fa63e',t:'MTc2ODc2NDI1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
